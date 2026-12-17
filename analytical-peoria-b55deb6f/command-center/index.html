@@ -27,7 +27,7 @@ body{margin:0;background:var(--surface);color:var(--surface-ink);font-family:"Ma
 .brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;}
 .brand .mark{width:30px;height:30px;border-radius:8px;background:var(--grad);flex:0 0 auto;}
 .brand .t{font-weight:800;font-size:1.05rem;letter-spacing:.01em;}
-.brand .s{font-size:.68rem;color:var(--text-soft);font-weight:600;}
+.brand .s{font-size:.76rem;color:var(--text-soft);font-weight:600;}
 .sidenav{display:flex;flex-direction:column;gap:3px;}
 @media (max-width:860px){.sidenav{flex-direction:row;}}
 .sidenav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;font-size:.86rem;font-weight:600;color:var(--text-soft);white-space:nowrap;}
@@ -35,7 +35,7 @@ body{margin:0;background:var(--surface);color:var(--surface-ink);font-family:"Ma
 .sidenav button.active{background:rgba(167,139,250,.14);color:#fff;}
 .sidenav .dot{width:7px;height:7px;border-radius:50%;background:var(--text-soft);flex:0 0 auto;}
 .sidenav button.active .dot{background:var(--violet);}
-.sidebar .foot{margin-top:auto;font-size:.68rem;color:var(--text-soft);}
+.sidebar .foot{margin-top:auto;font-size:.76rem;color:var(--text-soft);}
 @media (max-width:860px){.sidebar .foot{display:none;}}
 
 /* main */
@@ -68,7 +68,7 @@ body{margin:0;background:var(--surface);color:var(--surface-ink);font-family:"Ma
 
 /* events editor + preview */
 .field-group{margin-bottom:14px;}
-.field-group>.lbl{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#8a4fd1;margin-bottom:6px;display:block;}
+.field-group>.lbl{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#8a4fd1;margin-bottom:6px;display:block;}
 .row3{display:grid;grid-template-columns:1.3fr 1fr .9fr;gap:8px;margin-bottom:8px;}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
 @media (max-width:500px){.row3,.row2{grid-template-columns:1fr;}}
@@ -96,7 +96,7 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
 /* social queue */
 .post{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f1eff8;}
 .post:last-child{border-bottom:none;}
-.post .plat{flex:0 0 auto;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.68rem;color:#fff;}
+.post .plat{flex:0 0 auto;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.76rem;color:#fff;}
 .plat.ig{background:linear-gradient(135deg,#d6418f,#f5a623);}
 .plat.fb{background:#3b5a8a;}
 .plat.gbp{background:#4285f4;}
@@ -112,7 +112,7 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
 .inq:last-child{border-bottom:none;}
 .inq .who{font-weight:700;}
 .inq .what{color:var(--surface-soft);font-size:.78rem;}
-.status-pill{font-size:.66rem;font-weight:800;text-transform:uppercase;padding:3px 9px;border-radius:999px;flex:0 0 auto;height:fit-content;}
+.status-pill{font-size:.76rem;font-weight:800;text-transform:uppercase;padding:3px 9px;border-radius:999px;flex:0 0 auto;height:fit-content;}
 .status-pill.new{background:#fde8e8;color:#c0392b;}
 .status-pill.replied{background:#e6f7ef;color:#157347;}
 
@@ -165,7 +165,7 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
         <div class="stat"><div class="lbl">This Week's Events</div><div class="big">3</div><div class="delta flat">Next: Tuesday Trivia</div></div>
         <div class="stat"><div class="lbl">Social Posts Queued</div><div class="big">4</div><div class="delta up">Across FB, IG, Google</div></div>
         <div class="stat"><div class="lbl">Open Inquiries</div><div class="big">2</div><div class="delta flat">1 private booking request</div></div>
-        <div class="stat"><div class="lbl">Google Rating</div><div class="big">4.6</div><div class="delta up">&#9650; sample trend</div></div>
+        <div class="stat"><div class="lbl">Google Rating</div><div class="big">4.6 <span style="font-size:.76rem;font-weight:700;color:var(--surface-soft);text-transform:uppercase;">(sample)</span></div><div class="delta up">&#9650; sample trend</div></div>
       </div>
       <div class="grid2">
         <div class="card">
@@ -200,8 +200,8 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
             <div class="row2"><input type="text" id="h0" value="Thursday"><input type="text" id="h1" value="11am &ndash; 10pm"></div>
           </div>
           <div class="actions">
-            <button class="btn btn-publish" id="publishBtn">Publish to Website</button>
-            <span class="toast" id="toast">&#10003; Published</span>
+            <button class="btn btn-publish" id="publishBtn">Publish to Preview</button>
+            <span class="toast" id="toast">&#10003; Preview updated</span>
           </div>
         </div>
         <div class="preview-frame">
@@ -240,9 +240,9 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
     <section class="panel-view" id="view-bookings">
       <div class="card">
         <h2>Inquiries &amp; Private Bookings</h2>
-        <div class="inq"><div><div class="who">Jaimee S.</div><div class="what">Table of 6, Holiday Movie Trivia, Dec 20</div></div><span class="status-pill replied">Replied</span></div>
-        <div class="inq"><div><div class="who">Peoria Rotary Club</div><div class="what">Private event inquiry, ~40 guests, January</div></div><span class="status-pill new">New</span></div>
-        <div class="inq"><div><div class="who">Sean C.</div><div class="what">Asked about availability for Dec 21</div></div><span class="status-pill new">New</span></div>
+        <div class="inq"><div><div class="who">Jordan P. <span style="font-weight:400;color:var(--surface-soft);">(sample)</span></div><div class="what">Table of 6, Holiday Movie Trivia, Dec 20</div></div><span class="status-pill replied">Replied</span></div>
+        <div class="inq"><div><div class="who">Local civic group <span style="font-weight:400;color:var(--surface-soft);">(sample)</span></div><div class="what">Private event inquiry, ~40 guests, January</div></div><span class="status-pill new">New</span></div>
+        <div class="inq"><div><div class="who">Morgan T. <span style="font-weight:400;color:var(--surface-soft);">(sample)</span></div><div class="what">Asked about availability for Dec 21</div></div><span class="status-pill new">New</span></div>
         <div class="placeholder-note">Sample inbox. Every inquiry from your website, Facebook, and Google listing lands in one place instead of three.</div>
       </div>
     </section>
@@ -280,7 +280,7 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
         <div class="tag"><span class="dotpulse"></span>Grackle AI &middot; sample suggestions</div>
         <div class="ai-sugg"><span>"Tuesday Trivia posts tend to get more replies when posted the morning of, not the night before."</span><span class="act">Sample</span></div>
         <div class="ai-sugg"><span>"Your Google rating is up this month &mdash; want a post highlighting a recent review?"</span><span class="act">Sample</span></div>
-        <div class="ai-sugg"><span>"The Peoria Rotary Club inquiry has been open 2 days with no reply."</span><span class="act">Sample</span></div>
+        <div class="ai-sugg"><span>"The local civic group inquiry (sample) has been open 2 days with no reply."</span><span class="act">Sample</span></div>
       </div>
       <div class="placeholder-note">Grackle AI watches your calendar, inbox, and socials and surfaces things worth doing &mdash; you decide what happens next. Nothing here acts on its own.</div>
     </section>
