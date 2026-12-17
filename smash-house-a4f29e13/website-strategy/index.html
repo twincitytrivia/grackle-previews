@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Smash House Tavern: Website Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#19140f; --ink-soft:#4d463c; --paper:#faf7f2; --panel:#ffffff;
+  --amber:#e8962c; --amber-deep:#a8650f; --line:rgba(25,20,15,.12); --good:#157347;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",Arial,sans-serif;}
+img{max-width:100%;display:block;}
+.container{max-width:980px;margin:0 auto;padding-inline:clamp(18px,4vw,48px);}
+h1,h2,h3{font-family:"Archivo",Arial,sans-serif;margin:0;text-wrap:balance;}
+.disp{font-family:"Archivo Black",Arial,sans-serif;text-transform:uppercase;letter-spacing:.01em;}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#7a4d0d;}
+
+header.top{background:var(--ink);color:#fff;padding:26px clamp(18px,4vw,48px) 30px;}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+.brand img{width:40px;height:40px;border-radius:9px;background:#1a120c;object-fit:contain;padding:3px;}
+.brand span{font-family:"Archivo";font-weight:800;text-transform:uppercase;letter-spacing:.02em;}
+header.top h1{color:#fff;font-size:clamp(1.6rem,4vw,2.3rem);margin:4px 0 8px;}
+header.top p{color:#e3d7c5;font-size:.95rem;max-width:68ch;margin:0;line-height:1.5;}
+
+main{padding:clamp(28px,5vw,54px) 0 70px;}
+.lede{max-width:760px;margin-bottom:36px;}
+.lede p{color:var(--ink-soft);line-height:1.65;font-size:.98rem;margin:0 0 14px;}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px 28px;margin-bottom:22px;}
+.card h2{font-size:1.35rem;margin:0 0 6px;}
+.card .cap{font-size:.86rem;color:var(--ink-soft);margin-bottom:18px;}
+
+.fact-row{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem;}
+.fact-row:last-child{border-bottom:none;}
+.fact-row .k{flex:0 0 220px;font-weight:700;color:var(--ink);}
+.fact-row .v{color:var(--ink-soft);}
+
+.opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+@media (max-width:760px){.opt-grid{grid-template-columns:1fr;}}
+.opt{border:1px solid var(--line);border-radius:10px;padding:20px;}
+.opt .tag{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;display:inline-block;margin-bottom:10px;}
+.opt.a .tag{background:#eaf5ee;color:var(--good);}
+.opt.b .tag{background:#fdf0e0;color:#7a4a0a;}
+.opt h3{font-size:1rem;margin:0 0 8px;}
+.opt p{font-size:.88rem;color:var(--ink-soft);line-height:1.55;margin:0;}
+.opt ul{margin:10px 0 0;padding-left:18px;font-size:.86rem;color:var(--ink-soft);line-height:1.6;}
+
+.checklist{list-style:none;margin:0;padding:0;}
+.checklist li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--ink-soft);}
+.checklist li:last-child{border-bottom:none;}
+.checklist li b{color:var(--ink);}
+
+.notebar{margin-top:10px;background:#f3ecdf;border:1px dashed #d8c4a0;border-radius:10px;padding:16px 20px;font-size:.86rem;color:var(--ink-soft);line-height:1.6;}
+.notebar b{color:var(--ink);}
+
+footer{text-align:center;padding:24px 0 48px;font-size:.78rem;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="container">
+    <div class="brand"><img src="../assets/logo-real.png" alt="Smash House Tavern logo"><span>Smash House Tavern &middot; Bloomington</span></div>
+    <h1 class="disp">Website Strategy</h1>
+    <p>An honest look at your current site and what, if anything, connecting it to Grackle would involve. Not a pitch to replace it.</p>
+  </div>
+</header>
+
+<main class="container">
+  <div class="lede">
+    <span class="eyebrow">Assessment &middot; not a mockup</span>
+    <p>Smash House already has a real, professional website at smashhousetavern.com, built on Best Version Media. It covers hours, menu, events, private events, and reservations clearly, and it looks like a site a real local business invested in, not a template nobody finished. This page isn't asking you to replace it. It's answering the questions you'd actually want answered before deciding anything.</p>
+  </div>
+
+  <div class="card">
+    <h2>What's there today</h2>
+    <div class="cap">Verified directly from smashhousetavern.com.</div>
+    <div class="fact-row"><div class="k">Platform</div><div class="v">Best Version Media (visible in site footer)</div></div>
+    <div class="fact-row"><div class="k">Pages</div><div class="v">Home, About, Menu, Events, Services (Entertainment &amp; Games, Live Music, Private Events, Sports Viewing), Reservation, Gallery, Reviews, FAQs, Contact</div></div>
+    <div class="fact-row"><div class="k">Content</div><div class="v">Hours, address, phone, menu with pricing, event descriptions, private-party policy, gift cards via a separate Shift4 storefront, Grubhub ordering link</div></div>
+    <div class="fact-row"><div class="k">Events calendar</div><div class="v">Runs on a separate platform (OpenDate), linked from the Events page</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Could it connect to Grackle as-is?</h2>
+    <div class="cap">What we'd need to confirm before promising anything.</div>
+    <p style="font-size:.9rem;color:var(--ink-soft);line-height:1.6;margin:0 0 14px;">Best Version Media sites are typically managed through the provider directly, not through an open API a third party can plug into. That's normal for this kind of platform and isn't a criticism of it. In practice, that usually means:</p>
+    <ul class="checklist">
+      <li><b>Hours and event updates</b> would likely still go through a request to Best Version Media, the same as today. Grackle wouldn't change that unless we confirm otherwise with them directly.</li>
+      <li><b>The OpenDate events calendar</b> may have its own update path worth checking separately, since it's a different system than the main site.</li>
+      <li><b>Nothing here should be promised to you</b> until we've actually confirmed what Best Version Media's platform allows. We haven't contacted them, and we won't without your go-ahead.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Two honest paths forward</h2>
+    <div class="cap">Neither requires a decision today.</div>
+    <div class="opt-grid">
+      <div class="opt a">
+        <span class="tag">Keep what you have</span>
+        <h3>Confirm, don't replace</h3>
+        <p>We check with Best Version Media what update access is actually possible, and build the Command Center's Website module around whatever that turns out to be. Your site, your provider, unchanged.</p>
+      </div>
+      <div class="opt b">
+        <span class="tag">Only if you ever want it</span>
+        <h3>A comparable Grackle-built site</h3>
+        <p>If you were ever unhappy with your current provider, Grackle could build and host a site with equivalent pages and functionality, fully connected to the Command Center.</p>
+        <ul>
+          <li>What this would need: your content and asset rights confirmed, a migration plan for the domain and any email tied to it, and a hosting and management fee, quoted once we know the real scope, not estimated here.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="notebar">
+    <b>What we're not doing:</b> inventing what Best Version Media charges you today, promising a specific dollar savings, or treating your current site as a problem. If you're happy with it, Option A is almost certainly the right call, and that's a completely fine outcome for this conversation.
+  </div>
+</main>
+
+<footer>Concept preview built by Grackle &middot; assessment only, not a redesign.</footer>
+
+</body>
+</html>
