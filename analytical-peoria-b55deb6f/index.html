@@ -78,8 +78,8 @@ nav.scrolled{background:var(--ink);padding-block:10px;box-shadow:0 2px 14px rgba
 .tap-head h2{font-size:clamp(1.9rem,4vw,2.6rem);}
 .on-dark .tap-head h2{color:#fff;}
 .tap-photo{border-radius:6px;overflow:hidden;margin-bottom:28px;}
-.tap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
-@media (max-width:760px){.tap-grid{grid-template-columns:repeat(2,1fr);}}
+.tap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+@media (max-width:760px){.tap-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media (max-width:480px){.tap-grid{grid-template-columns:1fr;}}
 .tap-card{background:#232119;border-radius:6px;padding:20px;}
 .tap-card .style{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);}
