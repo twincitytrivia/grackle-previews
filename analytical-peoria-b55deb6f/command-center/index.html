@@ -72,13 +72,28 @@ svg{display:block;}
 .sec-head .n{font-weight:500;font-size:.78rem;color:var(--surface-soft);}
 
 /* hero summary band */
-.hero-band{background:linear-gradient(135deg,var(--ink) 0%,#1a1530 100%);color:#fff;border-radius:16px;padding:26px 28px;margin-bottom:20px;position:relative;overflow:hidden;}
-.hero-band::before{content:"";position:absolute;top:-140px;right:-60px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.22),transparent 70%);}
-.hero-band::after{content:"";position:absolute;bottom:-120px;left:30%;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.18),transparent 70%);}
-.hero-band>*{position:relative;z-index:1;}
+.hero-band{background:linear-gradient(135deg,var(--ink) 0%,#1a1530 100%);color:#fff;border-radius:16px;padding:24px 28px 26px;margin-bottom:20px;position:relative;overflow:hidden;}
+.hero-band::before{content:"";position:absolute;top:-140px;right:-60px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.22),transparent 70%);z-index:1;}
+.hero-band::after{content:"";position:absolute;bottom:-120px;left:30%;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.18),transparent 70%);z-index:1;}
+.hero-band>*{position:relative;z-index:2;}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.16;z-index:0;filter:saturate(1.1);}
+.hero-masthead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.12);}
+.hero-masthead img{width:38px;height:38px;border-radius:50%;flex:0 0 auto;box-shadow:0 2px 10px rgba(0,0,0,.4);}
+.hero-masthead .hm-t{font-weight:800;font-size:.92rem;}
+.hero-masthead .hm-s{font-size:.76rem;color:#c3bedd;}
+.tour-cta{all:unset;cursor:pointer;margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:9px 16px;border-radius:999px;transition:background .15s ease;}
+.tour-cta:hover{background:rgba(255,255,255,.18);}
 .hero-band .eyebrow{font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#c9bbfa;margin-bottom:6px;}
 .hero-band h2{font-size:clamp(1.2rem,2.4vw,1.55rem);margin:0 0 8px;font-weight:800;}
 .hero-band p{margin:0;color:#d6d2e6;font-size:.92rem;max-width:62ch;line-height:1.55;}
+
+/* progressive reveal */
+.reveal-toggle{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:.84rem;font-weight:700;color:#7c4fd6;padding:12px 0;margin-top:4px;}
+.rt-chev{transition:transform .2s ease;}
+.reveal-toggle.open .rt-chev{transform:rotate(180deg);}
+.reveal-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease;}
+.reveal-body>*{overflow:hidden;}
+.reveal-body.open{grid-template-rows:1fr;}
 .hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px;}
 @media (max-width:760px){.hero-stats{grid-template-columns:repeat(2,1fr);}}
 .hstat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 16px;backdrop-filter:blur(2px);}
@@ -269,6 +284,24 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
 .conn-summary{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding:12px 16px;background:var(--surface);border-radius:10px;}
 .conn-summary b{font-size:1.1rem;}
 
+/* guided tour */
+.tour-overlay{position:fixed;inset:0;z-index:1000;display:none;}
+.tour-overlay.active{display:block;}
+.tour-dim{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(10,9,18,.72);transition:top .35s ease,left .35s ease,width .35s ease,height .35s ease;pointer-events:none;}
+.tour-ring{position:fixed;border-radius:14px;border:2px solid var(--violet);box-shadow:0 0 0 5px rgba(167,139,250,.25),0 0 24px rgba(167,139,250,.4);transition:top .35s ease,left .35s ease,width .35s ease,height .35s ease;pointer-events:none;}
+.tour-bubble{position:fixed;max-width:320px;background:#17141f;color:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 18px 40px rgba(0,0,0,.4);transition:top .35s ease,left .35s ease;z-index:1001;}
+.tour-bubble .tb-step{font-size:.72rem;font-weight:800;color:#c9bbfa;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;}
+.tour-bubble h3{font-size:.98rem;margin:0 0 6px;}
+.tour-bubble p{font-size:.84rem;color:#d6d2e6;line-height:1.5;margin:0 0 16px;}
+.tour-bubble .tb-actions{display:flex;align-items:center;gap:10px;}
+.tour-bubble .tb-dots{display:flex;gap:5px;margin-right:auto;}
+.tour-bubble .tb-dots span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25);}
+.tour-bubble .tb-dots span.on{background:var(--violet);}
+.tb-btn{all:unset;cursor:pointer;font-size:.8rem;font-weight:800;padding:8px 16px;border-radius:8px;}
+.tb-btn.primary{background:var(--grad);color:#15131c;}
+.tb-btn.ghost{color:#c3bedd;padding:8px 10px;}
+.tour-skip{position:fixed;top:20px;right:24px;z-index:1002;all:unset;cursor:pointer;color:#fff;font-size:.8rem;font-weight:700;background:rgba(10,9,18,.55);padding:8px 16px;border-radius:999px;}
+
 .note{margin-top:24px;font-size:.78rem;color:var(--surface-soft);text-align:center;}
 .placeholder-note{font-size:.8rem;color:var(--surface-soft);background:var(--surface);border:1px dashed var(--surface-line);border-radius:9px;padding:11px 13px;margin-top:11px;}
 </style>
@@ -295,11 +328,16 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
       <div><h1>Analytical Brewing &mdash; Peoria</h1><div class="sub">Grackle Command Center</div></div>
       <div class="chips"><span class="chip demo">Concept preview &middot; sample data</span></div>
     </div>
-    <div class="client-strip"><img src="../assets/logo-real.png" alt="Analytical Brewing logo"><div><div class="cs-t">Analytical Brewing</div><div class="cs-s">Verified brand &middot; Peoria taproom</div></div><div class="cs-swatch"></div><div class="cs-swatch" style="background:var(--az-gold);"></div></div>
 
     <!-- OVERVIEW -->
     <section class="panel-view active" id="view-overview">
-      <div class="hero-band">
+      <div class="hero-band" id="tourHero">
+        <img class="hero-photo" src="../assets/interior-hero.jpg" alt="">
+        <div class="hero-masthead">
+          <img src="../assets/logo-real.png" alt="Analytical Brewing logo">
+          <div><div class="hm-t">Analytical Brewing &middot; Peoria</div><div class="hm-s">Verified brand &middot; Grackle Command Center</div></div>
+          <button class="tour-cta" id="tourStartBtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>Take a 60-Second Tour</button>
+        </div>
         <h2>Everything Analytical Peoria needs to run the week of Dec 15&ndash;21, in one place.</h2>
         <p>Three events on the calendar, a content queue ready to go out, and a few things worth your attention below &mdash; instead of checking your website, your inbox, and three social apps separately.</p>
         <div class="hero-stats">
@@ -310,8 +348,8 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
         </div>
       </div>
 
-      <div class="grid2">
-        <div class="card">
+      <div class="grid2" id="tourAttentionRow">
+        <div class="card" id="tourAttention">
           <h2>Needs Your Attention <span class="n">4 items</span></h2>
           <div class="cap">Pulled from your calendar, inbox, and socials &mdash; click one off as you handle it.</div>
           <div class="action-list" id="actionList">
@@ -321,34 +359,40 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
             <div class="action"><div class="a-icon social"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="3.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></div><div class="a-body"><div class="a-text">4 social posts ready for your approval this week</div><div class="a-sub">Trivia, Wingsday, Holiday Movie Trivia, and a recap reel (sample)</div></div><div class="a-check"><svg viewBox="0 0 24 24" fill="none" stroke="#15131c" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></div></div>
           </div>
         </div>
-        <div class="ai-feature">
+        <div class="ai-feature" id="tourAI">
           <div class="tag"><span class="dotpulse"></span>Grackle AI &middot; sample suggestion</div>
           <p>&ldquo;Holiday Movie Trivia is 3 days out and your last Instagram post about it was 9 days ago. Want me to queue a reminder post for Friday?&rdquo;</p>
           <div class="actions"><button class="btn btn-publish">Queue it</button><button class="btn-ghost-light">Not now</button></div>
         </div>
       </div>
 
-      <div class="sec-head"><h2>How Grackle works day to day</h2><span class="n">illustrative workflow example</span></div>
-      <div class="workflow">
-        <div class="wf-step"><div class="wf-n">Notices</div><h3>Grackle watches your calendar, inbox, and socials</h3><p>An event is coming up, a message hasn't been answered, a post hasn't gone out &mdash; Grackle catches it before you have to think to look.</p></div>
-        <div class="wf-step"><div class="wf-n">Drafts</div><h3>It prepares the next step for you</h3><p>A reminder post, a reply, an update to the site &mdash; written and ready, never sent or published on its own.</p></div>
-        <div class="wf-step"><div class="wf-n">You approve</div><h3>One look, one tap</h3><p>You stay in control of everything that goes out under your name &mdash; Grackle just makes sure nothing falls through.</p></div>
-      </div>
+      <button class="reveal-toggle" id="revealToggle">
+        <svg class="rt-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        See how Grackle connects everything together
+      </button>
+      <div class="reveal-body" id="revealBody"><div>
+        <div class="sec-head"><h2>How Grackle works day to day</h2><span class="n">illustrative workflow example</span></div>
+        <div class="workflow">
+          <div class="wf-step"><div class="wf-n">Notices</div><h3>Grackle watches your calendar, inbox, and socials</h3><p>An event is coming up, a message hasn't been answered, a post hasn't gone out &mdash; Grackle catches it before you have to think to look.</p></div>
+          <div class="wf-step"><div class="wf-n">Drafts</div><h3>It prepares the next step for you</h3><p>A reminder post, a reply, an update to the site &mdash; written and ready, never sent or published on its own.</p></div>
+          <div class="wf-step"><div class="wf-n">You approve</div><h3>One look, one tap</h3><p>You stay in control of everything that goes out under your name &mdash; Grackle just makes sure nothing falls through.</p></div>
+        </div>
 
-      <div class="campaign-demo">
-        <div class="cd-head">
-          <div class="cd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3"/></svg></div>
-          <div><b>Grackle sees Holiday Movie Trivia is 3 days out</b> and prepares one coordinated set of drafts across every connected channel &mdash; all waiting on your approval, nothing sent automatically.</div>
+        <div class="campaign-demo" id="tourCampaign">
+          <div class="cd-head">
+            <div class="cd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3"/></svg></div>
+            <div><b>Grackle sees Holiday Movie Trivia is 3 days out</b> and prepares one coordinated set of drafts across every connected channel &mdash; all waiting on your approval, nothing sent automatically.</div>
+          </div>
+          <div class="cd-channels">
+            <div class="cd-ch"><div class="cd-badge fb">FB</div><div class="cd-txt">"4 holiday classics, hosted by Twin City Trivia &mdash; Sunday 6pm. Reservations required, $5/person."</div><span class="cd-status draft">Draft</span></div>
+            <div class="cd-ch"><div class="cd-badge ig">IG</div><div class="cd-txt">Holiday Movie Trivia graphic + caption, ready to post Friday morning</div><span class="cd-status draft">Draft</span></div>
+            <div class="cd-ch"><div class="cd-badge gbp">GB</div><div class="cd-txt">Google Business update: event listing refreshed with current reservation details</div><span class="cd-status sched">Scheduled</span></div>
+            <div class="cd-ch"><div class="cd-badge web">WEB</div><div class="cd-txt">Homepage event card bumped to the top of "What's On" through Sunday</div><span class="cd-status draft">Draft</span></div>
+            <div class="cd-ch"><div class="cd-badge mail">MAIL</div><div class="cd-txt">One line added to this week's email: "4 spots left for Sunday's Holiday Movie Trivia"</div><span class="cd-status draft">Draft</span></div>
+          </div>
+          <div class="cd-foot">Five channels, one event, one approval &mdash; instead of writing each of these separately. <b>Illustrative example</b>, not a live send.</div>
         </div>
-        <div class="cd-channels">
-          <div class="cd-ch"><div class="cd-badge fb">FB</div><div class="cd-txt">"4 holiday classics, hosted by Twin City Trivia &mdash; Sunday 6pm. Reservations required, $5/person."</div><span class="cd-status draft">Draft</span></div>
-          <div class="cd-ch"><div class="cd-badge ig">IG</div><div class="cd-txt">Holiday Movie Trivia graphic + caption, ready to post Friday morning</div><span class="cd-status draft">Draft</span></div>
-          <div class="cd-ch"><div class="cd-badge gbp">GB</div><div class="cd-txt">Google Business update: event listing refreshed with current reservation details</div><span class="cd-status sched">Scheduled</span></div>
-          <div class="cd-ch"><div class="cd-badge web">WEB</div><div class="cd-txt">Homepage event card bumped to the top of "What's On" through Sunday</div><span class="cd-status draft">Draft</span></div>
-          <div class="cd-ch"><div class="cd-badge mail">MAIL</div><div class="cd-txt">One line added to this week's email: "4 spots left for Sunday's Holiday Movie Trivia"</div><span class="cd-status draft">Draft</span></div>
-        </div>
-        <div class="cd-foot">Five channels, one event, one approval &mdash; instead of writing each of these separately. <b>Illustrative example</b>, not a live send.</div>
-      </div>
+      </div></div>
 
       <div class="placeholder-note">This Overview uses sample data to show what the Command Center surfaces day to day. Events is a fully interactive example below &mdash; everything else here illustrates the module, not a live connection.</div>
     </section>
@@ -357,7 +401,7 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
     <section class="panel-view" id="view-events">
       <div class="sec-head"><h2>Events &amp; Hours</h2><span class="n">live interactive example</span></div>
       <div class="grid2">
-        <div class="card">
+        <div class="card" id="tourEvents">
           <h2>Edit Events &amp; Hours</h2>
           <div class="cap">Change a listing below, then publish &mdash; the live preview on the right updates instantly.</div>
           <div class="field-group">
@@ -386,7 +430,7 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
     <!-- SOCIAL -->
     <section class="panel-view" id="view-social">
       <div class="sec-head"><h2>Social Studio</h2><span class="n">sample monthly calendar</span></div>
-      <div class="card">
+      <div class="card" id="tourSocial">
         <h2>December 2026 <span class="n">Instagram &middot; Facebook &middot; Google Business</span></h2>
         <div class="cap">Every scheduled post, grouped into campaigns, with real thumbnails &mdash; not a spreadsheet of captions.</div>
         <div class="month-grid">
@@ -449,7 +493,7 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
     <!-- WEBSITE -->
     <section class="panel-view" id="view-website">
       <div class="sec-head"><h2>Website</h2><span class="n">live preview &amp; sample content blocks</span></div>
-      <div class="grid2">
+      <div class="grid2" id="tourWebsite">
         <div class="card">
           <h2>Editable Content</h2>
           <div class="cap">Sample content blocks pulled straight from your site &mdash; edit text, swap photos, update menu items and hours, without a developer.</div>
@@ -477,7 +521,7 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
     <!-- BOOKINGS / INQUIRIES -->
     <section class="panel-view" id="view-bookings">
       <div class="sec-head"><h2>Inquiries &amp; Private Bookings</h2><span class="n">sample pipeline</span></div>
-      <div class="card">
+      <div class="card" id="tourBookings">
         <h2>One Inbox for Every Inquiry</h2>
         <div class="cap">Every inquiry from your website, Facebook, and Google listing lands in one place instead of three.</div>
         <div class="pipeline">
@@ -519,7 +563,7 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
     <!-- CONNECTED ACCOUNTS -->
     <section class="panel-view" id="view-connected">
       <div class="sec-head"><h2>Connected Accounts</h2><span class="n">sample connections</span></div>
-      <div class="card">
+      <div class="card" id="tourConnected">
         <div class="conn-summary"><b>3 of 6</b><span style="color:var(--surface-soft);font-size:.86rem;">connected (sample) &mdash; nothing here is actually linked yet</span></div>
         <div class="conn-grid">
           <div class="conn"><div class="nm">Facebook Page</div><div class="st on">&#9679; Connected (sample)</div><div class="mg">Grackle-managed</div></div>
@@ -550,6 +594,22 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
   </main>
 </div>
 
+<div class="tour-overlay" id="tourOverlay">
+  <div class="tour-dim" id="tourDim"></div>
+  <div class="tour-ring" id="tourRing"></div>
+  <button class="tour-skip" id="tourSkip">Skip tour &times;</button>
+  <div class="tour-bubble" id="tourBubble">
+    <div class="tb-step" id="tbStep">Step 1 of 8</div>
+    <h3 id="tbTitle"></h3>
+    <p id="tbText"></p>
+    <div class="tb-actions">
+      <div class="tb-dots" id="tbDots"></div>
+      <button class="tb-btn ghost" id="tbBack">Back</button>
+      <button class="tb-btn primary" id="tbNext">Next</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   function val(id){ return document.getElementById(id).value || ''; }
@@ -573,13 +633,21 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
 
   // sidenav switching
   var buttons=document.querySelectorAll('.sidenav button');
+  function switchView(viewName){
+    buttons.forEach(function(b){b.classList.toggle('active', b.dataset.view===viewName);});
+    document.querySelectorAll('.panel-view').forEach(function(v){v.classList.remove('active');});
+    document.getElementById('view-'+viewName).classList.add('active');
+  }
   buttons.forEach(function(btn){
-    btn.addEventListener('click',function(){
-      buttons.forEach(function(b){b.classList.remove('active');});
-      btn.classList.add('active');
-      document.querySelectorAll('.panel-view').forEach(function(v){v.classList.remove('active');});
-      document.getElementById('view-'+btn.dataset.view).classList.add('active');
-    });
+    btn.addEventListener('click',function(){ switchView(btn.dataset.view); });
+  });
+
+  // progressive reveal
+  var revealToggle=document.getElementById('revealToggle');
+  var revealBody=document.getElementById('revealBody');
+  revealToggle.addEventListener('click',function(){
+    revealToggle.classList.toggle('open');
+    revealBody.classList.toggle('open');
   });
 
   // social toggles
@@ -604,6 +672,84 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
       });
     });
   });
+
+  // ===== guided tour =====
+  var TOUR_STEPS=[
+    { view:'overview', target:'#tourHero', title:'Welcome to your Command Center', text:"Everything happening at Analytical Peoria — events, social, your website, and customer inquiries — lives on one screen instead of five apps and logins." },
+    { view:'overview', target:'#tourAI', title:'Grackle AI', text:'Your proactive business assistant. It watches your calendar, inbox, and socials, and prepares work for you to approve — it never acts on its own.' },
+    { view:'overview', target:'#tourAttention', title:'Needs Your Attention', text:"The handful of things that actually matter today — pulled from everywhere, so nothing quietly falls through the cracks." },
+    { view:'events', target:'#tourEvents', title:'Events', text:'Manage upcoming events and hours in one place, and coordinate how each one gets promoted — try editing a listing here, it’s fully interactive.' },
+    { view:'social', target:'#tourSocial', title:'Social Studio', text:'Create, review, schedule, and manage posts across Instagram, Facebook, and Google Business — grouped into campaigns, not a spreadsheet of captions.' },
+    { view:'website', target:'#tourWebsite', title:'Website Management', text:'Update events, hours, menu items, and photos yourself — no developer, no waiting.' },
+    { view:'bookings', target:'#tourBookings', title:'Inquiries & Bookings', text:'Every customer message and private-event request in one pipeline, with suggested replies ready to send.' },
+    { view:'connected', target:'#tourConnected', title:'Connected Accounts', text:'Bring your existing business tools together — see at a glance what’s connected and who manages it, you or Grackle.' }
+  ];
+  var tourIdx=0, tourActive=false;
+  var tourOverlay=document.getElementById('tourOverlay'), tourDim=document.getElementById('tourDim'),
+      tourRing=document.getElementById('tourRing'), tourBubble=document.getElementById('tourBubble'),
+      tbStep=document.getElementById('tbStep'), tbTitle=document.getElementById('tbTitle'),
+      tbText=document.getElementById('tbText'), tbDots=document.getElementById('tbDots'),
+      tbBack=document.getElementById('tbBack'), tbNext=document.getElementById('tbNext');
+
+  tbDots.innerHTML = TOUR_STEPS.map(function(){ return '<span></span>'; }).join('');
+  var dotEls = tbDots.querySelectorAll('span');
+
+  function positionTour(){
+    var step=TOUR_STEPS[tourIdx];
+    var el=document.querySelector(step.target);
+    if(!el) return;
+    var r=el.getBoundingClientRect();
+    var pad=8;
+    [tourDim,tourRing].forEach(function(box){
+      box.style.top=(r.top-pad)+'px'; box.style.left=(r.left-pad)+'px';
+      box.style.width=(r.width+pad*2)+'px'; box.style.height=(r.height+pad*2)+'px';
+    });
+    var bubbleTop = r.bottom + 16;
+    var bubbleW = 320;
+    if(bubbleTop + 200 > window.innerHeight){ bubbleTop = Math.max(16, r.top - 16); tourBubble.style.top = bubbleTop + 'px'; tourBubble.style.transform='translateY(-100%)'; }
+    else { tourBubble.style.top = bubbleTop + 'px'; tourBubble.style.transform='none'; }
+    var bubbleLeft = Math.min(Math.max(16, r.left), window.innerWidth - bubbleW - 16);
+    tourBubble.style.left = bubbleLeft + 'px';
+  }
+
+  function renderTourStep(){
+    var step=TOUR_STEPS[tourIdx];
+    switchView(step.view);
+    tbStep.textContent='Step '+(tourIdx+1)+' of '+TOUR_STEPS.length;
+    tbTitle.textContent=step.title;
+    tbText.textContent=step.text;
+    tbBack.style.visibility = tourIdx===0 ? 'hidden' : 'visible';
+    tbNext.textContent = tourIdx===TOUR_STEPS.length-1 ? 'Finish' : 'Next';
+    dotEls.forEach(function(d,i){ d.classList.toggle('on', i===tourIdx); });
+    requestAnimationFrame(function(){ requestAnimationFrame(positionTour); });
+  }
+
+  function startTour(){
+    tourActive=true; tourIdx=0;
+    tourOverlay.classList.add('active');
+    renderTourStep();
+    try{ localStorage.setItem('grackle_cc_tour_seen','1'); }catch(e){}
+  }
+  function endTour(){
+    tourActive=false;
+    tourOverlay.classList.remove('active');
+  }
+  document.getElementById('tourStartBtn').addEventListener('click', startTour);
+  document.getElementById('tourSkip').addEventListener('click', endTour);
+  tbNext.addEventListener('click', function(){
+    if(tourIdx>=TOUR_STEPS.length-1){ endTour(); return; }
+    tourIdx++; renderTourStep();
+  });
+  tbBack.addEventListener('click', function(){
+    if(tourIdx===0) return;
+    tourIdx--; renderTourStep();
+  });
+  window.addEventListener('resize', function(){ if(tourActive) positionTour(); });
+
+  // auto-start on first-ever visit to this browser
+  try{
+    if(!localStorage.getItem('grackle_cc_tour_seen')){ setTimeout(startTour, 700); }
+  }catch(e){}
 })();
 </script>
 </body>
