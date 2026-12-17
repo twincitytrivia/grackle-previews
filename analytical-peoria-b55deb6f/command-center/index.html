@@ -6,86 +6,148 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Grackle Command Center — Analytical Brewing Peoria</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0f0e13; --panel:#18161f; --panel-2:#1f1d28; --line:rgba(240,238,245,.1);
-  --text:#f0eef5; --text-soft:#a8a4b8;
+  --ink:#0a0912; --ink-2:#120f1c; --panel:#161320; --panel-2:#1d1929; --line:rgba(240,238,245,.09);
+  --text:#f5f3fa; --text-soft:#9f9bb2;
   --teal:#2dd4bf; --violet:#a78bfa; --emerald:#34d399;
-  --good:#34d399; --warn:#f2b84b; --crit:#f26b6b;
-  --surface:#f6f4fa; --surface-panel:#ffffff; --surface-ink:#17151d; --surface-soft:#5d596b;
+  --good-dark:#157347; --warn:#f2b84b; --crit:#f26b6b;
+  --surface:#f3f1f8; --surface-panel:#ffffff; --surface-ink:#17151d; --surface-soft:#5d596b; --surface-line:#e9e6f2;
   --grad: linear-gradient(135deg, var(--teal), var(--violet) 55%, var(--emerald));
+  --grad-soft: linear-gradient(135deg, rgba(45,212,191,.16), rgba(167,139,250,.16) 55%, rgba(52,211,153,.16));
 }
 *{box-sizing:border-box;}
 body{margin:0;background:var(--surface);color:var(--surface-ink);font-family:"Manrope",Arial,sans-serif;}
-.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh;}
+.app{display:grid;grid-template-columns:252px 1fr;min-height:100vh;}
 @media (max-width:860px){.app{grid-template-columns:1fr;}}
+svg{display:block;}
 
 /* sidebar */
-.sidebar{background:var(--ink);color:var(--text);padding:22px 16px;display:flex;flex-direction:column;gap:22px;}
-@media (max-width:860px){.sidebar{flex-direction:row;align-items:center;overflow-x:auto;padding:14px 16px;gap:16px;}}
-.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;}
-.brand .mark{width:30px;height:30px;border-radius:8px;background:var(--grad);flex:0 0 auto;}
-.brand .t{font-weight:800;font-size:1.05rem;letter-spacing:.01em;}
+.sidebar{position:relative;background:var(--ink);color:var(--text);padding:24px 16px;display:flex;flex-direction:column;gap:24px;overflow:hidden;}
+.sidebar::before{content:"";position:absolute;top:-120px;left:-80px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(167,139,250,.28),transparent 68%);pointer-events:none;}
+.sidebar::after{content:"";position:absolute;bottom:-100px;right:-100px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(45,212,191,.2),transparent 68%);pointer-events:none;}
+.sidebar>*{position:relative;z-index:1;}
+@media (max-width:860px){.sidebar{flex-direction:row;align-items:center;overflow-x:auto;padding:14px 16px;gap:16px;}.sidebar::before,.sidebar::after{display:none;}}
+.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto;}
+.brand .mark{width:34px;height:34px;border-radius:10px;background:var(--grad);flex:0 0 auto;box-shadow:0 4px 16px rgba(167,139,250,.35);}
+.brand .t{font-weight:800;font-size:1.1rem;letter-spacing:.01em;}
 .brand .s{font-size:.76rem;color:var(--text-soft);font-weight:600;}
-.sidenav{display:flex;flex-direction:column;gap:3px;}
+.sidenav{display:flex;flex-direction:column;gap:2px;}
 @media (max-width:860px){.sidenav{flex-direction:row;}}
-.sidenav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;font-size:.86rem;font-weight:600;color:var(--text-soft);white-space:nowrap;}
-.sidenav button:hover{background:rgba(240,238,245,.06);color:var(--text);}
-.sidenav button.active{background:rgba(167,139,250,.14);color:#fff;}
-.sidenav .dot{width:7px;height:7px;border-radius:50%;background:var(--text-soft);flex:0 0 auto;}
-.sidenav button.active .dot{background:var(--violet);}
-.sidebar .foot{margin-top:auto;font-size:.76rem;color:var(--text-soft);}
+.sidenav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;font-size:.86rem;font-weight:600;color:var(--text-soft);white-space:nowrap;transition:background .15s ease,color .15s ease;}
+.sidenav button svg{flex:0 0 auto;opacity:.75;}
+.sidenav button:hover{background:rgba(240,238,245,.07);color:var(--text);}
+.sidenav button.active{background:linear-gradient(90deg,rgba(167,139,250,.18),rgba(45,212,191,.08));color:#fff;}
+.sidenav button.active svg{opacity:1;}
+.sidebar .foot{margin-top:auto;font-size:.76rem;color:var(--text-soft);line-height:1.5;}
+.sidebar .foot b{color:var(--text);}
 @media (max-width:860px){.sidebar .foot{display:none;}}
 
 /* main */
-.main{padding:22px clamp(16px,3vw,34px) 50px;}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px;}
-.topbar h1{font-size:1.3rem;margin:0;}
-.topbar .sub{font-size:.84rem;color:var(--surface-soft);margin-top:2px;}
+.main{padding:26px clamp(16px,3vw,38px) 54px;}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:24px;}
+.topbar h1{font-size:1.4rem;margin:0;letter-spacing:-.01em;}
+.topbar .sub{font-size:.86rem;color:var(--surface-soft);margin-top:3px;}
 .chips{display:flex;gap:8px;flex-wrap:wrap;}
-.chip{font-size:.72rem;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid #e2dff0;background:#fff;color:var(--surface-soft);}
-.chip.demo{color:#8a4fd1;border-color:#8a4fd1;}
+.chip{font-size:.72rem;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--surface-line);background:#fff;color:var(--surface-soft);}
+.chip.demo{color:#7c4fd6;border-color:#d9cdf5;background:#f7f3ff;}
 
 .panel-view{display:none;}
-.panel-view.active{display:block;}
+.panel-view.active{display:block;animation:fadein .25s ease;}
+@keyframes fadein{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
 
-/* overview stat tiles */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
-@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr);}}
-.stat{background:var(--surface-panel);border:1px solid #e9e6f2;border-radius:12px;padding:16px 18px;}
-.stat .lbl{font-size:.72rem;color:var(--surface-soft);text-transform:uppercase;letter-spacing:.05em;font-weight:700;}
-.stat .big{font-family:"Manrope";font-weight:800;font-size:1.8rem;margin-top:4px;}
-.stat .delta{font-size:.78rem;margin-top:4px;font-weight:700;}
-.delta.up{color:#157347;}.delta.flat{color:var(--surface-soft);}
+/* section labels */
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:30px 0 12px;flex-wrap:wrap;}
+.sec-head:first-child{margin-top:0;}
+.sec-head h2{font-size:1rem;margin:0;}
+.sec-head .n{font-weight:500;font-size:.78rem;color:var(--surface-soft);}
 
-.grid2{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-bottom:16px;}
+/* hero summary band */
+.hero-band{background:linear-gradient(135deg,var(--ink) 0%,#1a1530 100%);color:#fff;border-radius:16px;padding:26px 28px;margin-bottom:20px;position:relative;overflow:hidden;}
+.hero-band::before{content:"";position:absolute;top:-140px;right:-60px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.22),transparent 70%);}
+.hero-band::after{content:"";position:absolute;bottom:-120px;left:30%;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.18),transparent 70%);}
+.hero-band>*{position:relative;z-index:1;}
+.hero-band .eyebrow{font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#c9bbfa;margin-bottom:6px;}
+.hero-band h2{font-size:clamp(1.2rem,2.4vw,1.55rem);margin:0 0 8px;font-weight:800;}
+.hero-band p{margin:0;color:#d6d2e6;font-size:.92rem;max-width:62ch;line-height:1.55;}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px;}
+@media (max-width:760px){.hero-stats{grid-template-columns:repeat(2,1fr);}}
+.hstat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 16px;backdrop-filter:blur(2px);}
+.hstat .lbl{font-size:.7rem;color:#c3bedd;text-transform:uppercase;letter-spacing:.05em;font-weight:700;}
+.hstat .big{font-weight:800;font-size:1.7rem;margin-top:3px;}
+.hstat .delta{font-size:.76rem;margin-top:3px;font-weight:700;color:#8be6c9;}
+.hstat .delta.flat{color:#b7b2cc;}
+
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:16px;}
 @media (max-width:900px){.grid2{grid-template-columns:1fr;}}
-.card{background:var(--surface-panel);border:1px solid #e9e6f2;border-radius:12px;padding:20px 22px;}
-.card h2{font-size:1rem;margin:0 0 4px;display:flex;align-items:center;justify-content:space-between;}
-.card .n{font-weight:500;font-size:.76rem;color:var(--surface-soft);}
-.card .cap{font-size:.82rem;color:var(--surface-soft);margin-bottom:14px;}
+.card{background:var(--surface-panel);border:1px solid var(--surface-line);border-radius:14px;padding:22px 24px;}
+.card h2{font-size:1rem;margin:0 0 4px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.card .n{font-weight:500;font-size:.78rem;color:var(--surface-soft);}
+.card .cap{font-size:.84rem;color:var(--surface-soft);margin-bottom:16px;}
+
+/* action center */
+.action-list{display:flex;flex-direction:column;gap:2px;}
+.action{display:flex;align-items:flex-start;gap:13px;padding:13px 2px;border-bottom:1px solid var(--surface-line);cursor:pointer;transition:opacity .2s ease;}
+.action:last-child{border-bottom:none;}
+.action.done{opacity:.4;}
+.action.done .a-text{text-decoration:line-through;}
+.a-icon{flex:0 0 auto;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.a-icon.urgent{background:#fde8e8;color:#c0392b;}
+.a-icon.social{background:#fde8f2;color:#a52f66;}
+.a-icon.ai{background:#f1e9fd;color:#7c4fd6;}
+.a-icon.event{background:#e9f7ef;color:var(--good-dark);}
+.a-body{flex:1;min-width:0;}
+.a-text{font-size:.9rem;font-weight:600;line-height:1.4;}
+.a-sub{font-size:.78rem;color:var(--surface-soft);margin-top:2px;}
+.a-check{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--surface-line);margin-top:3px;display:flex;align-items:center;justify-content:center;}
+.action.done .a-check{background:var(--grad);border-color:transparent;}
+.action.done .a-check svg{display:block;}
+.a-check svg{display:none;width:12px;height:12px;}
+
+/* featured AI card */
+.ai-feature{background:linear-gradient(160deg,#17141f 0%,#241f36 100%);color:#fff;border-radius:14px;padding:22px 24px;position:relative;overflow:hidden;}
+.ai-feature::before{content:"";position:absolute;top:-80px;right:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.3),transparent 70%);}
+.ai-feature>*{position:relative;z-index:1;}
+.ai-feature .tag{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#d9c9ff;margin-bottom:12px;}
+.ai-feature .tag .dotpulse{width:7px;height:7px;border-radius:50%;background:var(--violet);}
+.ai-feature p{margin:0 0 16px;font-size:.95rem;line-height:1.55;color:#ece8f7;}
+.ai-feature .actions{display:flex;align-items:center;gap:14px;}
+
+.btn{font-size:.84rem;font-weight:800;padding:11px 20px;border-radius:9px;border:none;cursor:pointer;}
+.btn-publish{background:var(--grad);color:#15131c;}
+.btn-ghost-light{background:transparent;color:#d9c9ff;font-size:.82rem;font-weight:700;cursor:pointer;border:none;}
+
+/* workflow strip */
+.workflow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:8px;}
+@media (max-width:760px){.workflow{grid-template-columns:1fr;}}
+.wf-step{background:var(--surface-panel);border:1px solid var(--surface-line);border-radius:14px;padding:20px;position:relative;}
+.wf-step .wf-n{font-size:.72rem;font-weight:800;color:#7c4fd6;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;}
+.wf-step h3{font-size:.95rem;margin:0 0 6px;}
+.wf-step p{font-size:.82rem;color:var(--surface-soft);margin:0;line-height:1.5;}
+.wf-arrow{display:none;}
+@media (min-width:761px){.wf-step:not(:last-child)::after{content:"";position:absolute;right:-19px;top:50%;width:14px;height:14px;border-top:2px solid var(--surface-line);border-right:2px solid var(--surface-line);transform:translateY(-50%) rotate(45deg);}}
 
 /* events editor + preview */
 .field-group{margin-bottom:14px;}
-.field-group>.lbl{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#8a4fd1;margin-bottom:6px;display:block;}
+.field-group>.lbl{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#7c4fd6;margin-bottom:6px;display:block;}
 .row3{display:grid;grid-template-columns:1.3fr 1fr .9fr;gap:8px;margin-bottom:8px;}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
 @media (max-width:500px){.row3,.row2{grid-template-columns:1fr;}}
-input[type=text]{width:100%;padding:9px 10px;border-radius:7px;border:1px solid #e2dff0;background:#faf9fd;color:var(--surface-ink);font-family:"Manrope";font-size:.86rem;}
+input[type=text]{width:100%;padding:10px 11px;border-radius:8px;border:1px solid var(--surface-line);background:#faf9fd;color:var(--surface-ink);font-family:"Manrope";font-size:.86rem;}
 input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
-.actions{display:flex;align-items:center;gap:12px;margin-top:6px;}
-.btn{font-size:.82rem;font-weight:800;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;}
-.btn-publish{background:var(--grad);color:#15131c;}
-.toast{font-size:.8rem;color:var(--good);font-weight:700;opacity:0;transition:opacity .3s ease;}
+.actions{display:flex;align-items:center;gap:12px;margin-top:8px;}
+.toast{font-size:.8rem;color:var(--good-dark);font-weight:700;opacity:0;transition:opacity .3s ease;}
 .toast.show{opacity:1;}
 
-.preview-frame{border:1px solid #e9e6f2;border-radius:10px;overflow:hidden;}
-.pv-nav{background:#15131c;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:.76rem;}
+.preview-frame{border:1px solid var(--surface-line);border-radius:12px;overflow:hidden;}
+.pv-nav{background:#15131c;color:#fff;padding:11px 15px;display:flex;align-items:center;gap:8px;font-size:.76rem;}
 .pv-nav img{width:20px;height:20px;border-radius:50%;}
-.pv-section{padding:14px 16px;border-bottom:1px solid #eee;}
+.pv-section{padding:15px 17px;border-bottom:1px solid #eee;}
 .pv-section:last-child{border-bottom:none;}
-.pv-section h3{font-size:.84rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#8a4fd1;margin:0 0 8px;}
+.pv-section h3{font-size:.84rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#7c4fd6;margin:0 0 8px;}
 .pv-event{padding:6px 0;border-bottom:1px solid #f1eff8;font-size:.84rem;}
 .pv-event:last-child{border-bottom:none;}
 .pv-event b{font-weight:700;}
@@ -93,47 +155,68 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
 .pv-flash{animation:flash 1s ease;}
 @keyframes flash{0%{background:#f3ecfd;}100%{background:var(--surface-panel);}}
 
+/* self/grackle managed toggle */
+.manage-toggle{display:inline-flex;background:var(--surface);border-radius:999px;padding:3px;gap:2px;border:1px solid var(--surface-line);}
+.manage-toggle button{all:unset;cursor:pointer;font-size:.76rem;font-weight:700;padding:7px 14px;border-radius:999px;color:var(--surface-soft);}
+.manage-toggle button.active{background:var(--grad);color:#15131c;}
+.manage-copy{font-size:.84rem;color:var(--surface-soft);margin-top:12px;line-height:1.55;padding:12px 14px;background:var(--surface);border-radius:10px;}
+.manage-copy b{color:var(--surface-ink);}
+
+/* weekly calendar strip */
+.week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:18px;}
+.week-day{text-align:center;padding:10px 4px;border-radius:9px;background:var(--surface);}
+.week-day .d{font-size:.72rem;font-weight:800;color:var(--surface-soft);text-transform:uppercase;letter-spacing:.04em;}
+.week-day .dot{width:7px;height:7px;border-radius:50%;background:var(--surface-line);margin:7px auto 0;}
+.week-day.post .dot{background:var(--grad);}
+.week-day.today{background:#f1e9fd;}
+
 /* social queue */
-.post{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f1eff8;}
+.post{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--surface-line);}
 .post:last-child{border-bottom:none;}
-.post .plat{flex:0 0 auto;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.76rem;color:#fff;}
-.plat.ig{background:linear-gradient(135deg,#d6418f,#f5a623);}
-.plat.fb{background:#3b5a8a;}
-.plat.gbp{background:#4285f4;}
-.post-body .t{font-size:.86rem;}
+.post .plat{flex:0 0 auto;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.76rem;color:#fff;}
+.plat.ig{background:linear-gradient(135deg,#b9306f,#8a4a0a);}
+.plat.fb{background:#2c4568;}
+.plat.gbp{background:#1a56c4;}
+.post-body .t{font-size:.88rem;}
 .post-body .s{font-size:.82rem;color:var(--surface-soft);margin-top:3px;}
-.toggle{width:38px;height:22px;border-radius:999px;background:#e2dff0;position:relative;flex:0 0 auto;cursor:pointer;border:none;}
+.toggle{width:38px;height:22px;border-radius:999px;background:#e2dff0;position:relative;flex:0 0 auto;cursor:pointer;border:none;align-self:center;}
 .toggle.on{background:var(--grad);}
 .toggle .dot{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s ease;}
 .toggle.on .dot{left:18px;}
 
-/* inquiries */
-.inq{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f1eff8;font-size:.86rem;}
-.inq:last-child{border-bottom:none;}
-.inq .who{font-weight:700;}
-.inq .what{color:var(--surface-soft);font-size:.78rem;}
-.status-pill{font-size:.76rem;font-weight:800;text-transform:uppercase;padding:3px 9px;border-radius:999px;flex:0 0 auto;height:fit-content;}
-.status-pill.new{background:#fde8e8;color:#c0392b;}
-.status-pill.replied{background:#e6f7ef;color:#157347;}
+/* pipeline (inquiries) */
+.pipeline{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media (max-width:760px){.pipeline{grid-template-columns:1fr;}}
+.pl-col{background:var(--surface);border-radius:12px;padding:14px;}
+.pl-col h3{margin:0 0 10px;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;font-weight:800;color:var(--surface-soft);display:flex;align-items:center;justify-content:space-between;}
+.pl-col h3 span{background:var(--surface-line);color:var(--surface-ink);border-radius:999px;padding:1px 8px;font-size:.72rem;}
+.pl-card{background:#fff;border:1px solid var(--surface-line);border-radius:9px;padding:11px 12px;margin-bottom:8px;}
+.pl-card:last-child{margin-bottom:0;}
+.pl-card .who{font-weight:700;font-size:.86rem;}
+.pl-card .what{color:var(--surface-soft);font-size:.78rem;margin-top:2px;}
+.pl-card .smp{font-weight:400;color:var(--surface-soft);font-size:.78rem;}
 
-/* AI assistant */
-.ai-card{background:linear-gradient(160deg,#17151d,#241f31);color:#fff;border-radius:12px;padding:20px 22px;}
-.ai-card .tag{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#d9c9ff;margin-bottom:10px;}
-.ai-card .tag .dotpulse{width:7px;height:7px;border-radius:50%;background:var(--violet);}
-.ai-sugg{display:flex;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.1);font-size:.86rem;}
-.ai-sugg:first-of-type{border-top:none;}
-.ai-sugg .act{margin-left:auto;flex:0 0 auto;font-size:.74rem;font-weight:700;color:#d9c9ff;}
+/* bar */
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.bar-row:last-child{margin-bottom:0;}
+.bar-row .bl{width:110px;flex:0 0 auto;font-size:.8rem;color:var(--surface-soft);}
+.bar-track{flex:1;height:8px;border-radius:999px;background:var(--surface);overflow:hidden;}
+.bar-fill{height:100%;background:var(--grad);border-radius:999px;}
+.bar-row .bv{width:46px;flex:0 0 auto;text-align:right;font-size:.8rem;font-weight:700;}
 
 /* connected accounts */
-.conn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;}
-.conn{border:1px solid #e9e6f2;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;}
-.conn .nm{font-weight:700;font-size:.88rem;}
-.conn .st{font-size:.74rem;font-weight:700;}
-.conn .st.on{color:#157347;}
+.conn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;}
+.conn{border:1px solid var(--surface-line);border-radius:12px;padding:15px;display:flex;flex-direction:column;gap:7px;}
+.conn .nm{font-weight:700;font-size:.9rem;}
+.conn .st{font-size:.76rem;font-weight:700;display:flex;align-items:center;gap:5px;}
+.conn .st.on{color:var(--good-dark);}
 .conn .st.off{color:var(--surface-soft);}
+.conn .mg{font-size:.7rem;font-weight:700;color:#7c4fd6;text-transform:uppercase;letter-spacing:.03em;}
+.conn-summary{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding:12px 16px;background:var(--surface);border-radius:10px;}
+.conn-summary b{font-size:1.1rem;}
 
-.note{margin-top:20px;font-size:.76rem;color:var(--surface-soft);text-align:center;}
-.placeholder-note{font-size:.78rem;color:var(--surface-soft);background:#f6f4fa;border:1px dashed #d8d2ec;border-radius:8px;padding:10px 12px;margin-top:10px;}
+.note{margin-top:24px;font-size:.78rem;color:var(--surface-soft);text-align:center;}
+.placeholder-note{font-size:.8rem;color:var(--surface-soft);background:var(--surface);border:1px dashed var(--surface-line);border-radius:9px;padding:11px 13px;margin-top:11px;}
 </style>
 </head>
 <body>
@@ -141,50 +224,68 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
   <aside class="sidebar">
     <div class="brand"><div class="mark"></div><div><div class="t">Grackle</div><div class="s">Command Center</div></div></div>
     <nav class="sidenav" id="sidenav">
-      <button data-view="overview" class="active"><span class="dot"></span>Overview</button>
-      <button data-view="events"><span class="dot"></span>Events</button>
-      <button data-view="social"><span class="dot"></span>Social Media</button>
-      <button data-view="website"><span class="dot"></span>Website</button>
-      <button data-view="bookings"><span class="dot"></span>Inquiries &amp; Bookings</button>
-      <button data-view="marketing"><span class="dot"></span>Email &amp; Marketing</button>
-      <button data-view="connected"><span class="dot"></span>Connected Accounts</button>
-      <button data-view="ai"><span class="dot"></span>Grackle AI</button>
+      <button data-view="overview" class="active"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</button>
+      <button data-view="events"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/></svg>Events</button>
+      <button data-view="social"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4-1L3 20l1-5a8.4 8.4 0 0 1-1-4 8.5 8.5 0 0 1 8.5-8.5h.5A8.5 8.5 0 0 1 21 11z"/></svg>Social Media</button>
+      <button data-view="website"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg>Website</button>
+      <button data-view="bookings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8"/><path d="M3 8l2.2-4h13.6L21 8M3 8h18M12 12h.01"/></svg>Inquiries &amp; Bookings</button>
+      <button data-view="marketing"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email &amp; Marketing</button>
+      <button data-view="connected"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H6a4 4 0 0 0 0 8h3M15 7h3a4 4 0 0 1 0 8h-3M8 11h8"/></svg>Connected Accounts</button>
+      <button data-view="ai"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg>Grackle AI</button>
     </nav>
-    <div class="foot">Analytical Brewing &middot; Peoria<br>Demo workspace</div>
+    <div class="foot"><b>Analytical Brewing</b> &middot; Peoria<br>Demo workspace</div>
   </aside>
 
   <main class="main">
     <div class="topbar">
       <div><h1>Analytical Brewing &mdash; Peoria</h1><div class="sub">Grackle Command Center</div></div>
-      <div class="chips"><span class="chip demo">Demo data &middot; no live integrations</span></div>
+      <div class="chips"><span class="chip demo">Concept preview &middot; sample data</span></div>
     </div>
 
     <!-- OVERVIEW -->
     <section class="panel-view active" id="view-overview">
-      <div class="stats">
-        <div class="stat"><div class="lbl">This Week's Events</div><div class="big">3</div><div class="delta flat">Next: Tuesday Trivia</div></div>
-        <div class="stat"><div class="lbl">Social Posts Queued</div><div class="big">4</div><div class="delta up">Across FB, IG, Google</div></div>
-        <div class="stat"><div class="lbl">Open Inquiries</div><div class="big">2</div><div class="delta flat">1 private booking request</div></div>
-        <div class="stat"><div class="lbl">Google Rating</div><div class="big">4.6 <span style="font-size:.76rem;font-weight:700;color:var(--surface-soft);text-transform:uppercase;">(sample)</span></div><div class="delta up">&#9650; sample trend</div></div>
+      <div class="hero-band">
+        <h2>Everything Analytical Peoria needs to run the week of Dec 15&ndash;21, in one place.</h2>
+        <p>Three events on the calendar, a content queue ready to go out, and a few things worth your attention below &mdash; instead of checking your website, your inbox, and three social apps separately.</p>
+        <div class="hero-stats">
+          <div class="hstat"><div class="lbl">This Week's Events</div><div class="big">3</div><div class="delta flat">Next: Tuesday Trivia</div></div>
+          <div class="hstat"><div class="lbl">Social Posts Queued</div><div class="big">4</div><div class="delta">Across FB, IG, Google</div></div>
+          <div class="hstat"><div class="lbl">Open Inquiries</div><div class="big">2</div><div class="delta flat">1 private booking request</div></div>
+          <div class="hstat"><div class="lbl">Google Rating</div><div class="big">4.6 <span style="font-size:.7rem;font-weight:700;color:#c3bedd;text-transform:uppercase;">(sample)</span></div><div class="delta">&#9650; sample trend</div></div>
+        </div>
       </div>
+
       <div class="grid2">
         <div class="card">
-          <h2>This Week <span class="n">sample schedule</span></h2>
-          <div class="pv-event"><b>Trivia &amp; $2 Off</b> &mdash; <span>Tue, 7&ndash;9pm</span></div>
-          <div class="pv-event"><b>Analytical Wingsday</b> &mdash; <span>Wed, 11am&ndash;10pm</span></div>
-          <div class="pv-event"><b>Holiday Movie Trivia</b> &mdash; <span>Sun Dec 20, 6&ndash;8pm</span></div>
+          <h2>Needs Your Attention <span class="n">4 items</span></h2>
+          <div class="cap">Pulled from your calendar, inbox, and socials &mdash; click one off as you handle it.</div>
+          <div class="action-list" id="actionList">
+            <div class="action"><div class="a-icon urgent"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div><div class="a-body"><div class="a-text">Holiday Movie Trivia's reservation link is broken on your live site</div><div class="a-sub">It's a paid, reservation-required event running this Sunday &mdash; worth fixing today</div></div><div class="a-check"><svg viewBox="0 0 24 24" fill="none" stroke="#15131c" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></div></div>
+            <div class="action"><div class="a-icon ai"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3"/></svg></div><div class="a-body"><div class="a-text">Grackle suggests a reminder post for Holiday Movie Trivia</div><div class="a-sub">3 days out, last posted about 9 days ago &mdash; see suggestion below</div></div><div class="a-check"><svg viewBox="0 0 24 24" fill="none" stroke="#15131c" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></div></div>
+            <div class="action"><div class="a-icon urgent"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8"/><path d="M3 8l2.2-4h13.6L21 8M3 8h18"/></svg></div><div class="a-body"><div class="a-text">New private-event inquiry has been open 2 days</div><div class="a-sub">Local civic group &middot; ~40 guests, January (sample)</div></div><div class="a-check"><svg viewBox="0 0 24 24" fill="none" stroke="#15131c" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></div></div>
+            <div class="action"><div class="a-icon social"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="3.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></div><div class="a-body"><div class="a-text">4 social posts ready for your approval this week</div><div class="a-sub">Trivia, Wingsday, Holiday Movie Trivia, and a recap reel (sample)</div></div><div class="a-check"><svg viewBox="0 0 24 24" fill="none" stroke="#15131c" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></div></div>
+          </div>
         </div>
-        <div class="ai-card">
+        <div class="ai-feature">
           <div class="tag"><span class="dotpulse"></span>Grackle AI &middot; sample suggestion</div>
-          <p style="margin:0 0 10px;">"Holiday Movie Trivia is 3 days out and your last Instagram post about it was 9 days ago. Want me to queue a reminder post for Friday?"</p>
-          <div style="display:flex;gap:10px;"><button class="btn btn-publish" style="opacity:.9;">Queue it</button><span style="font-size:.78rem;color:#d9c9ff;align-self:center;">Not now</span></div>
+          <p>&ldquo;Holiday Movie Trivia is 3 days out and your last Instagram post about it was 9 days ago. Want me to queue a reminder post for Friday?&rdquo;</p>
+          <div class="actions"><button class="btn btn-publish">Queue it</button><button class="btn-ghost-light">Not now</button></div>
         </div>
       </div>
-      <div class="placeholder-note">Overview tiles above are illustrative sample data. Click a section on the left &mdash; Events is fully interactive in this demo; the rest show what each module would look like.</div>
+
+      <div class="sec-head"><h2>How Grackle works day to day</h2><span class="n">illustrative workflow example</span></div>
+      <div class="workflow">
+        <div class="wf-step"><div class="wf-n">Notices</div><h3>Grackle watches your calendar, inbox, and socials</h3><p>An event is coming up, a message hasn't been answered, a post hasn't gone out &mdash; Grackle catches it before you have to think to look.</p></div>
+        <div class="wf-step"><div class="wf-n">Drafts</div><h3>It prepares the next step for you</h3><p>A reminder post, a reply, an update to the site &mdash; written and ready, never sent or published on its own.</p></div>
+        <div class="wf-step"><div class="wf-n">You approve</div><h3>One look, one tap</h3><p>You stay in control of everything that goes out under your name &mdash; Grackle just makes sure nothing falls through.</p></div>
+      </div>
+
+      <div class="placeholder-note">This Overview uses sample data to show what the Command Center surfaces day to day. Events is a fully interactive example below &mdash; everything else here illustrates the module, not a live connection.</div>
     </section>
 
     <!-- EVENTS (interactive) -->
     <section class="panel-view" id="view-events">
+      <div class="sec-head"><h2>Events &amp; Hours</h2><span class="n">live interactive example</span></div>
       <div class="grid2">
         <div class="card">
           <h2>Edit Events &amp; Hours</h2>
@@ -214,59 +315,103 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
 
     <!-- SOCIAL -->
     <section class="panel-view" id="view-social">
+      <div class="sec-head"><h2>Social Media</h2><span class="n">sample content calendar</span></div>
       <div class="card">
-        <h2>Social Queue <span class="n">sample posts, toggle on/off</span></h2>
+        <h2>This Week's Posting Rhythm</h2>
+        <div class="cap">A consistent weekly cadence across Instagram, Facebook, and Google Business.</div>
+        <div class="week-strip">
+          <div class="week-day today post"><div class="d">Thu</div><div class="dot"></div></div>
+          <div class="week-day"><div class="d">Fri</div><div class="dot"></div></div>
+          <div class="week-day post"><div class="d">Sat</div><div class="dot"></div></div>
+          <div class="week-day post"><div class="d">Sun</div><div class="dot"></div></div>
+          <div class="week-day post"><div class="d">Mon</div><div class="dot"></div></div>
+          <div class="week-day post"><div class="d">Tue</div><div class="dot"></div></div>
+          <div class="week-day post"><div class="d">Wed</div><div class="dot"></div></div>
+        </div>
         <div class="post"><div class="plat ig">IG</div><div class="post-body"><div class="t">"Trivia starts at 7 &mdash; $2 off pints all night. See you at the bar."</div><div class="s">Instagram &middot; Tue 4:00 PM</div></div><button class="toggle on"><span class="dot"></span></button></div>
         <div class="post"><div class="plat fb">FB</div><div class="post-body"><div class="t">Wingsday reminder: $1 wings, every flavor, all day Wednesday.</div><div class="s">Facebook &middot; Wed 10:00 AM</div></div><button class="toggle on"><span class="dot"></span></button></div>
         <div class="post"><div class="plat gbp">GB</div><div class="post-body"><div class="t">Holiday Movie Trivia this Sunday &mdash; 4 classics, hosted by Twin City Trivia.</div><div class="s">Google Business &middot; Fri 9:00 AM</div></div><button class="toggle on"><span class="dot"></span></button></div>
         <div class="post"><div class="plat ig">IG</div><div class="post-body"><div class="t">Recap reel from last weekend's crowd &mdash; tag yourself.</div><div class="s">Instagram &middot; Sat 11:00 AM</div></div><button class="toggle"><span class="dot"></span></button></div>
       </div>
-      <div class="placeholder-note">Sample content calendar. Self-managed: your team drafts and schedules here directly. Grackle-managed: our team builds the calendar and you just approve.</div>
+      <div class="card" style="margin-top:16px;">
+        <h2>Who manages this?</h2>
+        <div class="manage-toggle" data-copy-target="socialCopy">
+          <button class="active" data-copy="Your team drafts, schedules, and approves every post right here &mdash; no new tools to learn, no extra logins.">Self-managed</button>
+          <button data-copy="Grackle's team builds the weekly calendar from your events and specials &mdash; you just tap approve before anything goes out.">Grackle-managed</button>
+        </div>
+        <div class="manage-copy" id="socialCopy">Your team drafts, schedules, and approves every post right here &mdash; no new tools to learn, no extra logins.</div>
+      </div>
     </section>
 
     <!-- WEBSITE -->
     <section class="panel-view" id="view-website">
+      <div class="sec-head"><h2>Website</h2><span class="n">synced with Events &amp; Hours</span></div>
       <div class="card">
         <h2>Website Content</h2>
         <div class="cap">Sample content blocks pulled straight from your site &mdash; edit text, swap photos, update hours, without a developer.</div>
         <div class="pv-event"><b>Hero headline</b> &mdash; <span>"Craft Beer. Full Kitchen. Elevated Experience."</span></div>
-        <div class="pv-event"><b>Hours</b> &mdash; <span>synced from the Events tab</span></div>
+        <div class="pv-event"><b>Hours</b> &mdash; <span>synced live from the Events tab</span></div>
         <div class="pv-event"><b>On Tap photos</b> &mdash; <span>3 active, last updated sample</span></div>
-        <div class="placeholder-note">Keep your current site and manage it here, or have Grackle build and host a replacement &mdash; like the concept at the link in your proposal email.</div>
+      </div>
+      <div class="card" style="margin-top:16px;">
+        <h2>Who manages this?</h2>
+        <div class="manage-toggle" data-copy-target="webCopy">
+          <button class="active" data-copy="Keep your current website exactly as it is &mdash; the Command Center just gives you one place to update hours, events, and photos without calling a developer.">Self-managed</button>
+          <button data-copy="Grackle builds and hosts a replacement site &mdash; like the concept at the link in your proposal email &mdash; and keeps it current for you.">Grackle-managed</button>
+        </div>
+        <div class="manage-copy" id="webCopy">Keep your current website exactly as it is &mdash; the Command Center just gives you one place to update hours, events, and photos without calling a developer.</div>
       </div>
     </section>
 
     <!-- BOOKINGS / INQUIRIES -->
     <section class="panel-view" id="view-bookings">
+      <div class="sec-head"><h2>Inquiries &amp; Private Bookings</h2><span class="n">sample pipeline</span></div>
       <div class="card">
-        <h2>Inquiries &amp; Private Bookings</h2>
-        <div class="inq"><div><div class="who">Jordan P. <span style="font-weight:400;color:var(--surface-soft);">(sample)</span></div><div class="what">Table of 6, Holiday Movie Trivia, Dec 20</div></div><span class="status-pill replied">Replied</span></div>
-        <div class="inq"><div><div class="who">Local civic group <span style="font-weight:400;color:var(--surface-soft);">(sample)</span></div><div class="what">Private event inquiry, ~40 guests, January</div></div><span class="status-pill new">New</span></div>
-        <div class="inq"><div><div class="who">Morgan T. <span style="font-weight:400;color:var(--surface-soft);">(sample)</span></div><div class="what">Asked about availability for Dec 21</div></div><span class="status-pill new">New</span></div>
-        <div class="placeholder-note">Sample inbox. Every inquiry from your website, Facebook, and Google listing lands in one place instead of three.</div>
+        <h2>One Inbox for Every Inquiry</h2>
+        <div class="cap">Every inquiry from your website, Facebook, and Google listing lands in one place instead of three.</div>
+        <div class="pipeline">
+          <div class="pl-col"><h3>New <span>1</span></h3>
+            <div class="pl-card"><div class="who">Local civic group <span class="smp">(sample)</span></div><div class="what">Private event inquiry, ~40 guests, January</div></div>
+          </div>
+          <div class="pl-col"><h3>Replied <span>1</span></h3>
+            <div class="pl-card"><div class="who">Morgan T. <span class="smp">(sample)</span></div><div class="what">Asked about availability for Dec 21</div></div>
+          </div>
+          <div class="pl-col"><h3>Booked <span>1</span></h3>
+            <div class="pl-card"><div class="who">Jordan P. <span class="smp">(sample)</span></div><div class="what">Table of 6, Holiday Movie Trivia, Dec 20</div></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- MARKETING -->
     <section class="panel-view" id="view-marketing">
-      <div class="card">
-        <h2>Email &amp; Marketing</h2>
-        <div class="pv-event"><b>Weekly email</b> &mdash; <span>sample draft: "This week at Analytical Peoria"</span></div>
-        <div class="pv-event"><b>List size</b> &mdash; <span>sample: 340 subscribers</span></div>
-        <div class="pv-event"><b>Last send</b> &mdash; <span>sample: 38% open rate</span></div>
-        <div class="placeholder-note">One weekly email covering trivia, specials, and new releases &mdash; built from the same content as your social queue.</div>
+      <div class="sec-head"><h2>Email &amp; Marketing</h2><span class="n">sample performance</span></div>
+      <div class="grid2">
+        <div class="card">
+          <h2>This Week's Email</h2>
+          <div class="pv-event"><b>Weekly email</b> &mdash; <span>sample draft: "This week at Analytical Peoria"</span></div>
+          <div class="pv-event"><b>List size</b> &mdash; <span>sample: 340 subscribers</span></div>
+          <div class="pv-event"><b>Sent</b> &mdash; <span>sample: Thursdays, 9am</span></div>
+        </div>
+        <div class="card">
+          <h2>Sample Open Rate</h2>
+          <div class="bar-row"><div class="bl">This week</div><div class="bar-track"><div class="bar-fill" style="width:38%"></div></div><div class="bv">38%</div></div>
+          <div class="bar-row"><div class="bl">Last week</div><div class="bar-track"><div class="bar-fill" style="width:31%"></div></div><div class="bv">31%</div></div>
+          <div class="bar-row"><div class="bl">Industry avg.</div><div class="bar-track"><div class="bar-fill" style="width:24%;opacity:.4"></div></div><div class="bv">24%</div></div>
+        </div>
       </div>
+      <div class="placeholder-note">One weekly email covering trivia, specials, and new releases &mdash; built from the same content as your social queue. Sample figures shown for illustration only.</div>
     </section>
 
     <!-- CONNECTED ACCOUNTS -->
     <section class="panel-view" id="view-connected">
+      <div class="sec-head"><h2>Connected Accounts</h2><span class="n">sample connections</span></div>
       <div class="card">
-        <h2>Connected Accounts</h2>
-        <div class="cap">Sample connections &mdash; nothing here is actually linked yet.</div>
+        <div class="conn-summary"><b>3 of 6</b><span style="color:var(--surface-soft);font-size:.86rem;">connected (sample) &mdash; nothing here is actually linked yet</span></div>
         <div class="conn-grid">
-          <div class="conn"><div class="nm">Facebook Page</div><div class="st on">&#9679; Connected (sample)</div></div>
-          <div class="conn"><div class="nm">Instagram</div><div class="st on">&#9679; Connected (sample)</div></div>
-          <div class="conn"><div class="nm">Google Business</div><div class="st on">&#9679; Connected (sample)</div></div>
+          <div class="conn"><div class="nm">Facebook Page</div><div class="st on">&#9679; Connected (sample)</div><div class="mg">Grackle-managed</div></div>
+          <div class="conn"><div class="nm">Instagram</div><div class="st on">&#9679; Connected (sample)</div><div class="mg">Grackle-managed</div></div>
+          <div class="conn"><div class="nm">Google Business</div><div class="st on">&#9679; Connected (sample)</div><div class="mg">Self-managed</div></div>
           <div class="conn"><div class="nm">Website</div><div class="st off">&#9675; Not connected</div></div>
           <div class="conn"><div class="nm">Email List</div><div class="st off">&#9675; Not connected</div></div>
           <div class="conn"><div class="nm">POS / Reservations</div><div class="st off">&#9675; Not connected</div></div>
@@ -276,23 +421,26 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
 
     <!-- GRACKLE AI -->
     <section class="panel-view" id="view-ai">
-      <div class="ai-card">
+      <div class="sec-head"><h2>Grackle AI</h2><span class="n">sample suggestions</span></div>
+      <div class="ai-feature">
         <div class="tag"><span class="dotpulse"></span>Grackle AI &middot; sample suggestions</div>
-        <div class="ai-sugg"><span>"Tuesday Trivia posts tend to get more replies when posted the morning of, not the night before."</span><span class="act">Sample</span></div>
-        <div class="ai-sugg"><span>"Your Google rating is up this month &mdash; want a post highlighting a recent review?"</span><span class="act">Sample</span></div>
-        <div class="ai-sugg"><span>"The local civic group inquiry (sample) has been open 2 days with no reply."</span><span class="act">Sample</span></div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:14px;"><p style="margin:0;">&ldquo;Tuesday Trivia posts tend to get more replies when posted the morning of, not the night before.&rdquo;</p></div>
+          <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:14px;"><p style="margin:0;">&ldquo;Your Google rating is up this month &mdash; want a post highlighting a recent review?&rdquo;</p></div>
+          <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:14px;"><p style="margin:0;">&ldquo;The local civic group inquiry (sample) has been open 2 days with no reply.&rdquo;</p></div>
+        </div>
       </div>
       <div class="placeholder-note">Grackle AI watches your calendar, inbox, and socials and surfaces things worth doing &mdash; you decide what happens next. Nothing here acts on its own.</div>
     </section>
 
-    <p class="note">This is a concept demonstration. Events is a live interactive example; every other section shows sample data to illustrate what the module does. No accounts are connected and nothing here is published anywhere.</p>
+    <p class="note">This is a concept demonstration built for Analytical Brewing Peoria. Events is a live interactive example; every other section shows sample data to illustrate what the module does. No accounts are connected and nothing here is published anywhere.</p>
   </main>
 </div>
 
 <script>
 (function(){
   function val(id){ return document.getElementById(id).value || ''; }
-  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];}); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c] || c;}); }
 
   function renderPreview(flash){
     var events=[[val('e0n'),val('e0d')],[val('e1n'),val('e1d')],[val('e2n'),val('e2d')]];
@@ -324,6 +472,24 @@ input[type=text]:focus{outline:2px solid var(--violet);outline-offset:1px;}
   // social toggles
   document.querySelectorAll('.toggle').forEach(function(t){
     t.addEventListener('click',function(){ t.classList.toggle('on'); });
+  });
+
+  // action center check-off
+  document.querySelectorAll('.action').forEach(function(a){
+    a.addEventListener('click',function(){ a.classList.toggle('done'); });
+  });
+
+  // self-managed / grackle-managed toggles
+  document.querySelectorAll('.manage-toggle').forEach(function(mt){
+    var targetId = mt.dataset.copyTarget;
+    var target = document.getElementById(targetId);
+    mt.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click',function(){
+        mt.querySelectorAll('button').forEach(function(x){x.classList.remove('active');});
+        b.classList.add('active');
+        target.textContent = b.dataset.copy;
+      });
+    });
   });
 })();
 </script>
